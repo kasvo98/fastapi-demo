@@ -7,6 +7,9 @@
 - Python
 - FastAPI
 - Pydantic
+- SQLAlchemy
+- SQLite
+- PyJWT
 
 # Запуск
 
