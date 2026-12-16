@@ -2,6 +2,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from sqlalchemy import ForeignKey, DateTime
 from dataclasses import dataclass
 from datetime import datetime
+from secrets import token_hex
 
 
 class Base(DeclarativeBase):
@@ -43,3 +44,11 @@ class Booking(Base):
     room_id: Mapped[int] = mapped_column(ForeignKey("room.id"))
 
     room: Mapped["Room"] = relationship(back_populates="bookings")
+
+
+class User(Base):
+    __tablename__ = "user"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(unique=True)
+    hashed_password: Mapped[str]
+    token_subject: Mapped[str] = mapped_column(unique=True, default=lambda: token_hex(32))
