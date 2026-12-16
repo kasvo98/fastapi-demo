@@ -42,7 +42,8 @@ class Booking(Base):
     starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=False))
     ends_at: Mapped[datetime] = mapped_column(DateTime(timezone=False))
     room_id: Mapped[int] = mapped_column(ForeignKey("room.id"))
-
+    user_id: Mapped[int] = mapped_column(ForeignKey("user.id"))
+    
     room: Mapped["Room"] = relationship(back_populates="bookings")
 
 

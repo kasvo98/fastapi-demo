@@ -1,9 +1,8 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic.types import SecretStr
 
 
 class Settings(BaseSettings):
-    secret_key: SecretStr
+    secret_key: str
     app_name: str = "Rooms"
     dbms: str
     database_url: str

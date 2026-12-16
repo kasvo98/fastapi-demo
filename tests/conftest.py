@@ -4,6 +4,7 @@ from sqlalchemy.orm import sessionmaker
 from app.main import app
 from app.database import create_db_engine, get_db
 from app.models import Base
+from app.settings import get_settings, Settings
 
 
 @pytest.fixture
@@ -23,6 +24,10 @@ def client(tmp_path):
                 db.close()
 
         app.dependency_overrides[get_db] = override_get_db
+        app.dependency_overrides[get_settings] = lambda: Settings(
+            secret_key="test-only-key-not-for-public-deploy",
+            dbms="SQLite",
+            database_url=f"sqlite:///{database_path.as_posix()}")
         with TestClient(app) as test_client:
             yield test_client
     finally:
